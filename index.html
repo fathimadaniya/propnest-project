@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PropNest – Real Estate Listings</title>
+
+  <link rel="stylesheet" href="stylesheet.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+
+<body>
+
+<nav class="navbar">
+   <div class="logo">🏡 PropNest</div>
+   <ul class="nav-links">
+     <li><a href="#listings">Listings</a></li>
+     <li><a href="#about">About</a></li>
+     <li><a href="#contact">Contact</a></li>
+   </ul>
+</nav>
+
+<section class="hero">
+   <div class="hero-content">
+     <h1>Find Your <span class="highlight">Dream Home</span></h1>
+     <p>Browse hundreds of verified properties across the city. Buy, rent, or invest — all in one place.</p>
+
+     <div class="search-bar">
+       <input type="text" id="searchInput" placeholder="Search by location or property name..." />
+       <button onclick="searchProperties()">Search</button>
+     </div>
+   </div>
+</section>
+
+<section class="filter-section" id="listings">
+   <h2>Available Properties</h2>
+   <div class="filters">
+     <select id="filterType" onchange="filterProperties()">
+       <option value="all">All Types</option>
+       <option value="apartment">Apartment</option>
+       <option value="villa">Villa</option>
+       <option value="plot">Plot</option>
+     </select>
+
+     <select id="filterStatus" onchange="filterProperties()">
+       <option value="all">Buy &amp; Rent</option>
+       <option value="sale">For Sale</option>
+       <option value="rent">For Rent</option>
+     </select>
+
+     <select id="filterPrice" onchange="filterProperties()">
+       <option value="all">Any Price</option>
+       <option value="low">Under ₹50 Lakh</option>
+       <option value="mid">₹50L – ₹1 Crore</option>
+       <option value="high">Above ₹1 Crore</option>
+     </select>
+
+     <button class="reset-btn" onclick="resetFilters()">Reset Filters</button>
+   </div>
+</section>
+
+<section class="listings-grid" id="listingsGrid"></section>
+
+<p id="noResults" class="no-results" style="display:none;">No properties found matching your search.</p>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+   <div class="modal-box" onclick="event.stopPropagation()">
+     <button class="close-btn" onclick="closeModal()">✕</button>
+     <img id="modalImg" src="" alt="Property Image" />
+     <div class="modal-info">
+       <h2 id="modalName"></h2>
+       <p id="modalLocation">📍 <span></span></p>
+       <p id="modalPrice">💰 <span></span></p>
+       <p id="modalBeds">🛏 <span></span></p>
+       <p id="modalType">🏠 <span></span></p>
+       <p id="modalStatus"></p>
+       <p id="modalDesc"></p>
+       <button class="contact-btn">📞 Contact Agent</button>
+     </div>
+   </div>
+</div>
+
+<section class="about-section" id="about">
+   <h2>Why Choose PropNest?</h2>
+   <div class="features">
+     <div class="feature-card">
+       <span>🔍</span>
+       <h3>Easy Search</h3>
+       <p>Find properties by name, location, type, and budget in seconds.</p>
+     </div>
+     <div class="feature-card">
+       <span>✅</span>
+       <h3>Verified Listings</h3>
+       <p>Every property on our platform is verified by our expert team.</p>
+     </div>
+     <div class="feature-card">
+       <span>💬</span>
+       <h3>Expert Agents</h3>
+       <p>Connect directly with experienced real estate professionals.</p>
+     </div>
+   </div>
+</section>
+
+<section class="contact-section" id="contact">
+   <h2>Get In Touch</h2>
+   <form class="contact-form" onsubmit="submitForm(event)">
+     <input type="text" id="contactName" placeholder="Your Name" required />
+     <input type="email" id="contactEmail" placeholder="Your Email" required />
+     <textarea id="contactMsg" placeholder="Your Message" rows="4" required></textarea>
+     <button type="submit">Send Message</button>
+     <p id="formSuccess" class="form-success" style="display:none;">✅ Message sent successfully!</p>
+   </form>
+</section>
+
+<footer>
+   <p>©️ 2026 PropNest. A Web Programming Project created by Fathima Daniya, Siddhant Gaddi, Madisetty Praneel Sai .</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
